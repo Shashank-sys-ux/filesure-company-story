@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Company Story browser checks</title>
+<h1>Company Story browser checks</h1>
+<pre id="report">Loading sample…</pre>
+<iframe title="Company Story at phone width" width="320" height="700"></iframe>
+<script type="module">
+  const frame = document.querySelector('iframe')
+  const report = document.querySelector('#report')
+  function check(condition, message) {
+    if (!condition) throw new Error(message)
+    report.textContent += '\nPASS  ' + message
+  }
+
+  frame.onload = async () => {
+    const doc = frame.contentDocument
+    const find = selector => doc.querySelector(selector)
+    try {
+      // The frame can load before the page finishes fetching its JSON.
+      const deadline = performance.now() + 5000
+      while (!find('#plot button') && performance.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 25))
+      }
+      await doc.fonts.ready
+      report.textContent = 'Browser results'
+      const buttons = [...doc.querySelectorAll('#plot button')]
+      const active = () => find('#plot [aria-pressed="true"]')
+      check(buttons.length >= 2 && active(), 'The sample chart loaded')
+      check(buttons.every(b => b.getBoundingClientRect().width >= 24), 'Year targets are at least 24px wide')
+      check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'The page fits the screen')
+      const index = buttons.indexOf(active())
+      const target = buttons[index-1]
+      const period = target.getAttribute('aria-label').split(',')[0]
+      active().focus()
+      active().dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}))
+      check(doc.activeElement === target && active() === target, 'Arrow keys move selection and focus together')
+      check(buttons.filter(b => b.tabIndex === 0).length === 1 && target.tabIndex === 0, 'Only the selected year is in the tab order')
+      const view = find('#summary button')
+      view.focus()
+      check(active() === target && find('#summary').textContent.includes(period), 'Moving focus to View filings keeps the year')
+      view.click()
+      check(find('dialog[open] #dialog-title').textContent === period && find('summary').textContent.includes(period), 'The selected year and source record match')
+      find('[data-action="close"]').click()
+      check(doc.activeElement === view, 'Closing the viewer restores keyboard focus')
+      find('[data-action="table"]').click()
+      check(find('table .sr-only') && !find('.scroll-hint').hidden, 'Table warnings and scroll guidance are available')
+      find('[data-action="chart"]').click()
+      check(active().getAttribute('aria-label').startsWith(period), 'Switching views preserves selection')
+      report.textContent += '\nAll browser checks passed.'
+    } catch (error) {
+      report.textContent += '\nFAIL  ' + error.message
+    }
+  }
+  frame.src = '../'
+</script>
+</html>

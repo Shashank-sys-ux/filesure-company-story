@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Company Story · FileSure</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/serif.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a href="#story" class="brand" aria-label="FileSure company story"><img src="assets/mark.svg" alt="">FILESURE</a>
+    <span class="product">Company Story</span>
+    <nav aria-label="Filing tools">
+      <button data-action="all" class="plain"><span data-icon="files"></span>All filings</button>
+      <button data-action="load" class="primary"><span data-icon="upload"></span>Load JSON</button>
+    </nav>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div></header>
+  <div id="status" role="alert" class="wrap"></div>
+  <main id="story"><p class="wrap">Reading filings…</p></main>
+  <footer class="wrap"></footer>
+  <dialog aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title"></h2><button autofocus data-action="close" aria-label="Close" data-icon="close"></button></div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

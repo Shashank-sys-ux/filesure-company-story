@@ -1,0 +1,10 @@
+{
+  "company": "Cedar Grove Services LLP",
+  "note": "Fictional example for testing a different reporting history.",
+  "filings": [
+    {"id":"4", "form":"Accounts", "filed":"2024-09-10", "financial_year":"2023-24", "unit":"lakhs", "revenue":72, "profit":-3.2},
+    {"id":"3", "form":"Director joined", "filed":"08/04/2023", "name":"Leena Patel"},
+    {"id":"2", "form":"Accounts", "filed":"2023-09-01", "financial_year":"2022-23", "unit":"rupees", "revenue":8000000, "profit":200000},
+    {"id":"1", "form":"Incorporation", "filed":"2022-04-07", "directors":["Raj Malik"], "capital_inr":200000}
+  ]
+}
